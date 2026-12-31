@@ -32,6 +32,77 @@ section.content{display:none;min-height:100svh;padding:78px 18px 55px;position:r
 .music{position:fixed;bottom:17px;left:16px;z-index:5;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle,#e7c88b 0 8%,#31101e 9% 35%,#0d070a 36% 100%);color:var(--gold);box-shadow:0 0 22px #d9b56d55;cursor:pointer;font-size:20px}.music.playing{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .small-note{font-size:15px;color:#c8a878;margin-top:18px}
 @media(max-width:480px){.panel{border-radius:20px}.names{gap:8px}.name{font-size:22px}.handle{font-size:14px}.letter{line-height:1.85}.rose{font-size:30px}}
+
+/* Romantic interaction refresh */
+:root{--gold:#f0c987;--cream:#fff0e6}
+body{transition:background 1s ease}
+body.theme-intro{background:radial-gradient(ellipse at 50% 25%,#70223d 0,#250b19 48%,#08050b 100%)}
+body.theme-menu{background:radial-gradient(ellipse at 50% 0%,#4c183e 0,#180a1b 52%,#08050b 100%)}
+body.theme-world{background:radial-gradient(ellipse at 50% 0%,#5a1830 0,#1b0a14 55%,#080508 100%)}
+body.theme-moons{background:radial-gradient(ellipse at 50% 0%,#24365c 0,#111629 55%,#06070e 100%)}
+body.theme-letter{background:radial-gradient(ellipse at 50% 0%,#71304a 0,#2c101e 52%,#0d070b 100%)}
+button,.name-card{transform:translateZ(0);-webkit-tap-highlight-color:transparent}
+.btn,.back,.phase-dot,.music,.letter-envelope{transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s,box-shadow .22s}
+.btn:active,.back:active,.phase-dot:active,.music:active,.letter-envelope:active{transform:scale(.94);filter:brightness(1.25);box-shadow:0 0 24px #f0c98766}
+.btn:hover,.back:hover{box-shadow:0 0 22px #d9a96b55}
+.intro-card{width:min(720px,100%);text-align:center;position:relative;padding:clamp(22px,5vw,48px) 20px 30px;border:1px solid #f1c98777;border-radius:34px;background:linear-gradient(155deg,#4b172de8,#10070bf2 75%);box-shadow:0 25px 90px #000b,inset 0 0 45px #f5c77c12;overflow:hidden}
+.intro-card:before,.intro-card:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(35px);opacity:.22;pointer-events:none}
+.intro-card:before{background:#e58b9d;top:-140px;right:-80px}.intro-card:after{background:#d9a44f;bottom:-160px;left:-80px}
+.intro-art{width:min(300px,75vw);height:min(300px,75vw);margin:0 auto 24px;border-radius:50%;padding:7px;border:1px solid var(--gold);box-shadow:0 0 35px #e8b96c44;position:relative}
+.intro-art:before{content:"";position:absolute;inset:-12px;border:1px dashed #e9c27b88;border-radius:50%;animation:spin 26s linear infinite}
+.intro-art img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.intro-orbit{position:absolute;inset:15px;color:#f6d18d;font-size:20px;pointer-events:none}.intro-orbit span{position:absolute;animation:float 4s ease-in-out infinite}.intro-orbit span:nth-child(1){top:8%;left:12%}.intro-orbit span:nth-child(2){top:43%;right:5%;animation-delay:1s}.intro-orbit span:nth-child(3){bottom:8%;left:16%;animation-delay:2s}
+.main-open{margin-top:14px;padding:15px 30px;font-size:21px;box-shadow:0 0 0 5px #eac27b12,0 10px 30px #0008}
+.main-open span{margin-left:8px}.main-open b{color:#ffb2c4;margin-right:8px}
+.menu-panel{background:linear-gradient(145deg,#35142eeF,#10070bf5);border-color:#d7a8d866}
+.menu-buttons{gap:15px}.menu-tile{display:grid!important;grid-template-columns:45px 1fr 25px;grid-template-rows:auto auto;align-items:center;text-align:right;gap:0 12px;border-radius:18px!important;padding:13px 16px!important;background:linear-gradient(110deg,#6c294b,#241020)!important;position:relative;overflow:hidden}
+.menu-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#fff1,transparent);transform:translateX(-120%);transition:transform .6s}
+.menu-tile:hover:before{transform:translateX(120%)}
+.tile-icon{grid-row:1/3;grid-column:1;font-size:29px;color:#f4cd8c;text-align:center}.menu-tile span:nth-child(2){grid-column:2;font-size:20px}.menu-tile small{grid-column:2;font:17px "Lateef",serif;color:#e7c5d0}.menu-tile i{grid-column:3;grid-row:1/3;color:#f2ce91;font-style:normal;font-size:23px}
+#world .couple-frame{border-radius:30px;padding:12px;background:linear-gradient(145deg,#9d5d48,#270c1b);box-shadow:0 0 0 1px #f2c78b,0 20px 60px #0009,0 0 40px #b54b6955}
+#world .couple-frame img{border-radius:22px}
+.name-card{background:linear-gradient(145deg,#41182a,#160a13);box-shadow:inset 0 0 20px #f1c9870a}
+.heart-film{height:170px;max-width:540px;margin:30px auto 8px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse,#6b183b88,#140812 70%);border:1px solid #e5bb7b55}
+.heart-half{font-size:86px;line-height:1;color:#e94b70;position:absolute;top:22px;filter:drop-shadow(0 0 14px #f04d7c);animation:heartJoin 4s ease-in-out infinite}
+.left-half{left:calc(50% - 95px);clip-path:inset(0 50% 0 0);transform:translateX(-26px)}
+.right-half{right:calc(50% - 95px);clip-path:inset(0 0 0 50%);transform:translateX(26px)}
+@keyframes heartJoin{0%,15%{filter:drop-shadow(0 0 3px #f04d7c);opacity:.75}45%,70%{transform:translateX(0) scale(1.08);filter:drop-shadow(0 0 24px #ff7e9e);opacity:1}100%{transform:translateX(0) scale(1);opacity:.8}}
+.join-spark{position:absolute;color:#ffe4a8;font-size:35px;animation:sparkPulse 2s ease-in-out infinite}
+@keyframes sparkPulse{50%{transform:scale(1.8) rotate(90deg);opacity:.35}}
+.film-caption{position:absolute;bottom:13px;color:#f5d6a4;font-size:19px}
+.world-note{color:#f0c9d2;font:22px "Lateef",serif;margin:12px auto 20px}
+.phase-track{display:flex;justify-content:center;gap:clamp(9px,3vw,24px);margin:24px auto 22px;direction:ltr}
+.phase-dot{width:54px;height:54px;border-radius:50%;border:1px solid #d9b56d55;background:#172033;display:grid;place-items:center;padding:0;cursor:pointer}
+.phase-dot.active{border:1px solid #f5d18e;box-shadow:0 0 0 5px #e9c17c18,0 0 22px #f1c87988;transform:scale(1.12)}
+.moon-shape{width:29px;height:29px;border-radius:50%;display:block;background:#f5dca7;box-shadow:0 0 10px #f5dca766}
+.phase-1{background:linear-gradient(90deg,#f5dca7 50%,#172033 50%)}
+.phase-2{background:linear-gradient(90deg,#f5dca7 70%,#172033 70%)}
+.phase-3{background:#f5dca7}
+.phase-4{background:linear-gradient(90deg,#172033 30%,#f5dca7 30%)}
+.phase-5{background:linear-gradient(90deg,#172033 50%,#f5dca7 50%)}
+.moon-photo-wrap{position:relative;width:min(520px,100%);margin:auto;border-radius:24px;overflow:hidden;border:1px solid #e8c57f99;background:#111629;box-shadow:0 18px 55px #0009}
+.moon-photo{display:block;width:100%;max-height:62vh;min-height:240px;object-fit:contain;border:0;border-radius:24px;opacity:1;transform:scale(1);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.moon-photo.changing{opacity:.12;transform:scale(.975);filter:blur(5px)}
+.photo-glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 55px #f4d18b20}
+.moon-caption{margin-top:18px}.moon-message{white-space:pre-line}
+.letter-scene{position:relative;max-width:720px;margin:20px auto;padding:16px 10px 30px}.letter-scene:before,.letter-scene:after{content:'🌹';position:absolute;top:42%;font-size:42px;filter:drop-shadow(0 0 12px #e76c87);pointer-events:none}.letter-scene:before{left:-4px}.letter-scene:after{right:-4px;transform:scaleX(-1)}
+.letter-flowers{font-size:28px;letter-spacing:10px;color:#f4c4c8;text-shadow:0 0 16px #ef849d;margin:0 0 5px;animation:float 4s ease-in-out infinite}
+.letter-envelope{width:min(340px,85vw);height:210px;position:relative;display:block;margin:12px auto 24px;border:0;background:transparent;cursor:pointer;perspective:800px}
+.env-back{position:absolute;inset:25px 0 0;background:linear-gradient(145deg,#f6d8c7,#b97b75);border:2px solid #e8c28b;border-radius:10px;box-shadow:0 15px 40px #0007}
+.env-paper{position:absolute;left:9%;right:9%;top:0;height:150px;background:#fff0dc;color:#a72e4b;font-size:45px;display:grid;place-items:center;border:1px solid #d6ad7d;transition:transform .8s;box-shadow:0 0 18px #0004}
+.env-flap{position:absolute;left:0;right:0;top:25px;height:125px;background:linear-gradient(145deg,#e9bba9,#c88783);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;filter:drop-shadow(0 3px 3px #75404a)}
+.env-seal{position:absolute;left:calc(50% - 20px);top:91px;width:40px;height:40px;border-radius:50%;background:#8e1d3e;color:#f7d99c;display:grid;place-items:center;box-shadow:0 3px 10px #662}
+.env-hint{position:absolute;bottom:-5px;left:0;right:0;color:#f2d2c2;font:18px "Lateef",serif}
+.letter-envelope.opened .env-flap{transform:rotateX(180deg)}
+.letter-envelope.opened .env-paper{transform:translateY(-88px)}
+.letter-envelope.opened{pointer-events:none}
+.letter-title{margin-top:14px}
+.letter{padding:22px 20px;border:1px solid #e5bd8977;border-radius:20px;background:linear-gradient(140deg,#4b1c2caa,#150911dd);box-shadow:0 14px 45px #0008}
+.letter-flowers{filter:drop-shadow(0 0 9px #d75c76)}
+.tap-heart{position:fixed;z-index:30;pointer-events:none;color:#ff315f;font-size:20px;text-shadow:0 0 10px #ff5478;animation:tapRise 1.25s ease-out forwards}.butterfly{position:fixed;z-index:4;pointer-events:none;font-size:23px;color:#f5c9d4;text-shadow:0 0 12px #f6b8ce;animation:butterflyFly 8s ease-in-out forwards}@keyframes butterflyFly{0%{transform:translate(0,0) rotate(-12deg);opacity:0}12%{opacity:1}50%{transform:translate(55px,-45vh) rotate(18deg)}100%{transform:translate(-25px,-105vh) rotate(-18deg);opacity:0}}
+@keyframes tapRise{to{transform:translateY(-95px) scale(1.8) rotate(20deg);opacity:0}}
+@media(max-width:480px){.phase-dot{width:43px;height:43px}.moon-shape{width:24px;height:24px}.heart-film{height:150px}.intro-art{width:230px;height:230px}}
+
 </style>
 </head>
 <body>
@@ -40,24 +111,25 @@ section.content{display:none;min-height:100svh;padding:78px 18px 55px;position:r
 <button class="music" id="musicBtn" aria-label="تشغيل أو إيقاف الموسيقى" title="Music">♫</button>
 <main>
 <div class="screen" id="intro">
-  <div class="panel">
-    <span class="envelope">✉</span>
-    <div class="eyebrow en">A LITTLE SURPRISE FOR YOU</div>
+  <div class="intro-card">
+    <div class="intro-orbit"><span>✦</span><span>♡</span><span>✧</span></div>
+    <div class="intro-art"><img src="assets/couple.jpg" alt="Our Little World"></div>
+    <div class="eyebrow en">A LITTLE UNIVERSE MADE FOR TWO</div>
     <h1 class="hero-title">Our Little Universe <span class="heart">♡</span></h1>
-    <p class="subtitle">كل الحكايات الحلوة تبدي برسالة...</p>
-    <button class="btn enbtn" id="openBtn">Open Your Letter ♡</button>
-    <p class="small-note">23 · 05 · 2026</p>
+    <p class="subtitle">من أول رسالة… بلّشت حكاية صارت عالمي كله.</p>
+    <button class="btn enbtn main-open" id="openBtn"><span>✉</span> Open Your Letter <b>♡</b></button>
+    <p class="small-note en">23 · 05 · 2026 &nbsp; ✦ &nbsp; M + T</p>
   </div>
 </div>
 <div class="screen" id="menu">
-  <div class="panel">
+  <div class="panel menu-panel">
     <div class="eyebrow en">M & T · EST. 2026</div>
-    <h2 class="menu-title">Our Little Universe <span class="heart">♡</span></h2>
-    <p class="subtitle">ثلاث حكايات صغيرة، بعالمنا الكبير.</p>
+    <h2 class="menu-title">Choose a little memory <span class="heart">♡</span></h2>
+    <p class="subtitle">كل زاوية بهذا العالم إلها حكاية.</p>
     <div class="menu-buttons">
-      <button class="btn enbtn" data-show="world">Our Little World</button>
-      <button class="btn enbtn" data-show="moons">Five Moons</button>
-      <button class="btn enbtn" data-show="letter">A Letter For You</button>
+      <button class="btn enbtn menu-tile" data-show="world"><span class="tile-icon">❧</span><span>Our Little World</span><small>حكايتنا وعالمنا الصغير</small><i>↗</i></button>
+      <button class="btn enbtn menu-tile" data-show="moons"><span class="tile-icon">☾</span><span>Five Moons</span><small>خمس مراحل من قمري</small><i>↗</i></button>
+      <button class="btn enbtn menu-tile" data-show="letter"><span class="tile-icon">✉</span><span>A Letter For You</span><small>كلمات من القلب</small><i>↗</i></button>
     </div>
   </div>
 </div>
@@ -65,6 +137,8 @@ section.content{display:none;min-height:100svh;padding:78px 18px 55px;position:r
  <button class="back" data-back>رجوع ↶</button><div class="content-inner">
   <div class="eyebrow en">TWO SOULS · ONE LITTLE WORLD</div><h2 class="section-title">Our Little World ♡</h2>
   <div class="couple-frame"><img src="assets/couple.jpg" alt="رسم مجتبى وطيبة" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="couple-placeholder" style="display:none">ضع صورة الرسم هنا باسم <b>couple.jpg</b></div></div>
+  <div class="heart-film" aria-label="قلبان يلتقيان"><div class="heart-half left-half">♥</div><div class="heart-half right-half">♥</div><div class="join-spark">✦</div><div class="film-caption en">Two halves, one little universe ♡</div></div>
+  <p class="world-note">كل واحد منّا إله عالمه… وحلو من تلتقي عوالمنا.</p>
   <div class="names">
    <a class="name-card" href="https://www.tiktok.com/@mg_23058?_r=1&amp;_t=ZS-9CggyS6TcAA" target="_blank" rel="noopener"><span class="name">مجتبى ♡</span><span class="handle">@mg_23058</span></a>
    <a class="name-card" href="https://www.tiktok.com/@x.yan_0?_r=1&amp;_t=ZS-9Cgh0dWFPAS" target="_blank" rel="noopener"><span class="name">طيبة ♡</span><span class="handle">@x.yan_0</span></a>
@@ -74,16 +148,28 @@ section.content{display:none;min-height:100svh;padding:78px 18px 55px;position:r
 <section class="content" id="moons">
  <button class="back" data-back>رجوع ↶</button><div class="content-inner">
   <div class="eyebrow en">FIVE CHAPTERS OF YOU</div><h2 class="section-title">Five Moons ♡</h2>
-  <div class="moon-stage"><img class="moon-photo" id="moonPhoto" src="assets/moon-1.jpg" alt="صورة طيبة"><div class="moon-caption en" id="moonCaption">The Beginning</div><div class="moon-count" id="moonCount">01 / 05</div>
-   <div class="moon-controls"><button class="btn" id="prevMoon">السابق</button><button class="btn" id="nextMoon">التالي</button></div>
+  <div class="phase-track" id="phaseTrack" aria-label="مراحل القمر">
+   <button class="phase-dot active" data-phase="0" aria-label="المرحلة الأولى"><span class="moon-shape phase-1"></span></button>
+   <button class="phase-dot" data-phase="1" aria-label="المرحلة الثانية"><span class="moon-shape phase-2"></span></button>
+   <button class="phase-dot" data-phase="2" aria-label="المرحلة الثالثة"><span class="moon-shape phase-3"></span></button>
+   <button class="phase-dot" data-phase="3" aria-label="المرحلة الرابعة"><span class="moon-shape phase-4"></span></button>
+   <button class="phase-dot" data-phase="4" aria-label="المرحلة الخامسة"><span class="moon-shape phase-5"></span></button>
+  </div>
+  <div class="moon-stage"><div class="moon-photo-wrap"><img class="moon-photo" id="moonPhoto" src="assets/moon-1.jpg" alt="صورة طيبة"><div class="photo-glow"></div></div><div class="moon-caption en" id="moonCaption">The Beginning</div><div class="moon-count" id="moonCount">01 / 05</div>
+   <div class="moon-controls"><button class="btn" id="prevMoon">‹ السابق</button><button class="btn" id="nextMoon">التالي ›</button></div>
   </div>
   <div class="moon-message" id="moonMessage"></div>
  </div>
 </section>
 <section class="content" id="letter">
  <button class="back" data-back>رجوع ↶</button><div class="content-inner">
-  <div class="eyebrow en">FROM MY HEART TO YOURS</div><h2 class="letter-title">إلى حبيبتي طيبة ♡</h2>
-  <div class="letter" id="letterText"></div><div class="signature en" id="signature"></div>
+  <div class="eyebrow en">A LITTLE LETTER SEALED WITH LOVE</div>
+  <div class="letter-scene">
+   <div class="letter-flowers">🌹 ✿ 🌷 ✿ 🌹</div>
+   <button class="letter-envelope" id="letterEnvelope" aria-label="افتح الظرف"><span class="env-back"></span><span class="env-paper">♡</span><span class="env-flap"></span><span class="env-seal">♡</span><span class="env-hint">اضغط حتى تفتح الرسالة</span></button>
+   <h2 class="letter-title">إلى حبيبتي طيبة ♡</h2>
+   <div class="letter hidden" id="letterText"></div><div class="signature en" id="signature"></div>
+  </div>
  </div>
 </section>
 </main>
@@ -91,8 +177,8 @@ section.content{display:none;min-height:100svh;padding:78px 18px 55px;position:r
 <script>
 const intro=document.getElementById('intro'), menu=document.getElementById('menu');
 const music=document.getElementById('music'), musicBtn=document.getElementById('musicBtn');
-let current='intro', moon=0, typeTimer=null;
-function show(id){document.querySelectorAll('.content').forEach(s=>s.style.display='none');intro.style.display='none';menu.style.display='none';document.getElementById(id).style.display=id==='intro'||id==='menu'?'flex':'block';current=id;window.scrollTo({top:0,behavior:'smooth'});if(id==='moons')renderMoon();if(id==='letter')typeLetter();}
+let current='intro', moon=0, typeTimer=null; document.body.classList.add('theme-intro');
+function show(id){document.querySelectorAll('.content').forEach(s=>s.style.display='none');intro.style.display='none';menu.style.display='none';document.getElementById(id).style.display=id==='intro'||id==='menu'?'flex':'block';current=id;document.body.className=document.body.className.replace(/theme-\\w+/g,'');document.body.classList.add('theme-'+id);window.scrollTo({top:0,behavior:'smooth'});if(id==='moons')renderMoon();if(id==='letter'){document.getElementById('letterText').classList.add('hidden');document.getElementById('letterEnvelope').classList.remove('opened');document.getElementById('signature').textContent='';}}
 async function startMusic(){try{await music.play();musicBtn.classList.add('playing')}catch(e){musicBtn.classList.remove('playing')}}
 function toggleMusic(){if(music.paused)startMusic();else{music.pause();musicBtn.classList.remove('playing')}}
 musicBtn.addEventListener('click',toggleMusic);
@@ -100,8 +186,8 @@ document.getElementById('openBtn').addEventListener('click',()=>{show('menu');st
 document.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.show)));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('menu')));
 const moonTitles=['The Beginning','Little Star','Growing Up','A Beautiful Chapter','My Favorite Moon'];
-function renderMoon(){const photo=document.getElementById('moonPhoto');photo.src=`assets/moon-${moon+1}.jpg`;photo.onerror=()=>{photo.alt='أضف الصورة '+(moon+1)+' باسم moon-'+(moon+1)+'.jpg داخل مجلد assets';photo.style.minHeight='230px';};document.getElementById('moonCaption').textContent=moonTitles[moon];document.getElementById('moonCount').textContent=String(moon+1).padStart(2,'0')+' / 05';document.getElementById('moonMessage').textContent=moon===4?'أحبج بكل حالاتج يا قمري إنتِ ♡\\nEvery phase of you holds a special place in my universe. ♡':'';}
-document.getElementById('prevMoon').onclick=()=>{moon=(moon+4)%5;renderMoon()};document.getElementById('nextMoon').onclick=()=>{moon=(moon+1)%5;renderMoon()};
+function renderMoon(){const photo=document.getElementById('moonPhoto');photo.classList.add('changing');document.querySelectorAll('.phase-dot').forEach((b,i)=>b.classList.toggle('active',i===moon));setTimeout(()=>{photo.src=`assets/moon-${moon+1}.jpg`;photo.onload=()=>photo.classList.remove('changing');photo.onerror=()=>{photo.alt='تعذر تحميل الصورة '+(moon+1);photo.classList.remove('changing')};},230);document.getElementById('moonCaption').textContent=moonTitles[moon];document.getElementById('moonCount').textContent=String(moon+1).padStart(2,'0')+' / 05';document.getElementById('moonMessage').textContent=moon===4?'أحبج بكل حالاتج يا قمري إنتِ ♡\\nEvery phase of you holds a special place in my universe. ♡':'';}
+document.getElementById('prevMoon').onclick=()=>{moon=(moon+4)%5;renderMoon()};document.getElementById('nextMoon').onclick=()=>{moon=(moon+1)%5;renderMoon()};document.querySelectorAll('.phase-dot').forEach(b=>b.addEventListener('click',()=>{moon=Number(b.dataset.phase);renderMoon()}));
 const message=`طيبة، يا روحي وعمري..
 
 ما أعرف منين أبدي، بس كل اللي أعرفه إنو إنتِ أكثر شي حلو صار بحياتي. أحبج وأموت عليج، وأريدج وياي بكل تفصيل وبكل لحظة تمر، حتى بأيامي العادية اللي جنت أحسبها بلا طعم قبل ما تدخلينها.
@@ -109,7 +195,8 @@ const message=`طيبة، يا روحي وعمري..
 كل عام وإنتِ بخير وسعادة، سنة جديدة يا رب تكون خفيفة على قلبج، وتتحقق بيها كل أمانيج وأحلامج وحدة ورا الثانية. وأتمنى هالسنة تخلص وإحنا سوة، وتبدي اللي بعدها وإحنا أيد بإيد، ونظل سوة لآخر نفس بعمري.
 
 يا دنيتي وحياتي، أحبج هواي.`;
-function typeLetter(){clearInterval(typeTimer);const el=document.getElementById('letterText'),sig=document.getElementById('signature');el.textContent='';sig.textContent='';let i=0;typeTimer=setInterval(()=>{el.textContent=message.slice(0,++i);if(i>=message.length){clearInterval(typeTimer);sig.textContent='Forever in Our Little Universe ♡';}},24);}
-function petals(){const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'♥';p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*160-80)+'px');p.style.animationDuration=(7+Math.random()*7)+'s';p.style.fontSize=(10+Math.random()*12)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}setInterval(petals,950);
+function typeLetter(){clearInterval(typeTimer);const el=document.getElementById('letterText'),sig=document.getElementById('signature');el.textContent='';sig.textContent='';let i=0;typeTimer=setInterval(()=>{el.textContent=message.slice(0,++i);if(i>=message.length){clearInterval(typeTimer);sig.textContent='Forever in Our Little Universe ♡';}},24);}document.getElementById('letterEnvelope').addEventListener('click',()=>{const env=document.getElementById('letterEnvelope');env.classList.add('opened');setTimeout(()=>{document.getElementById('letterText').classList.remove('hidden');typeLetter();},600);});
+function petals(){const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'♥';p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*160-80)+'px');p.style.animationDuration=(7+Math.random()*7)+'s';p.style.fontSize=(10+Math.random()*12)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}setInterval(petals,950);setInterval(()=>{if(current!=='letter'||document.getElementById('letterText').classList.contains('hidden'))return;const b=document.createElement('span');b.className='butterfly';b.textContent='🦋';b.style.left=(8+Math.random()*84)+'vw';b.style.bottom='-25px';document.body.appendChild(b);setTimeout(()=>b.remove(),8200);},1900);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;const h=document.createElement('span');h.className='tap-heart';h.textContent='♥';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1300);});
 </script>
 </body></html>
